@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <classPathEntry
+            location="C:\Users\Hello\.m2\repository\com\mysql\mysql-connector-j\8.0.31\mysql-connector-j-8.0.31.jar"/>
+
+    <context id="MysqlTables" targetRuntime="MyBatis3" defaultModelType="flat">
+
+        <property name="javaFileEncoding" value="UTF-8"/>
+
+        <commentGenerator>
+            <property name="suppressDate" value="false"/>
+            <property name="addRemarkComments" value="true"/>
+            <property name="suppressAllComments" value="false"/>
+        </commentGenerator>
+
+        <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+                        connectionURL="jdbc:mysql://localhost:3306/dataeye?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false"
+                        userId="root"
+                        password="xue881120">
+            <property name="nullCatalogMeansCurrent" value="true"/>
+        </jdbcConnection>
+
+        <javaTypeResolver>
+            <property name="forceBigDecimals" value="false"/>
+        </javaTypeResolver>
+
+        <javaModelGenerator targetPackage="com.xnc.dataeye.admin.entity"
+                            targetProject="src\main\java">
+            <property name="enableSubPackages" value="true"/>
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+
+        <sqlMapGenerator targetPackage="mappers" targetProject="src\main\resources">
+            <property name="enableSubPackages" value="true"/>
+        </sqlMapGenerator>
+
+        <javaClientGenerator type="XMLMAPPER" targetPackage="com.xnc.dataeye.admin.dao"
+                             targetProject="src\main\java">
+            <property name="enableSubPackages" value="true"/>
+        </javaClientGenerator>
+
+        <table schema="dataeye" tableName="data_source_group"  enableCountByExample="true"
+               domainObjectName="DsGroup">
+            <generatedKey   column="id" sqlStatement="JDBC" identity="true"/>
+            <columnOverride column="name"/>
+            <columnOverride column="default_schema"/>
+            <columnOverride column="create_date"/>
+            <columnOverride column="update_date"/>
+            <columnOverride column="create_user_id"/>
+            <columnOverride column="update_user_id"/>
+        </table>
+
+        <table schema="dataeye" tableName="data_source" enableCountByExample="true"
+               domainObjectName="DataSource">
+            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>
+            <columnOverride column="db_type"/>
+            <columnOverride column="name"/>
+            <columnOverride column="group_id"/>
+            <columnOverride column="url"/>
+            <columnOverride column="data_source_name"/>
+            <columnOverride column="schema_name"/>
+            <columnOverride column="db_user_name"/>
+            <columnOverride column="db_user_password"/>
+            <columnOverride column="create_date"/>
+            <columnOverride column="update_date"/>
+            <columnOverride column="create_user_id"/>
+            <columnOverride column="update_user_id"/>
+        </table>
+         <table schema="dataeye" tableName="micro_data" enableCountByExample="true"
+                domainObjectName="MicroData">
+             <generatedKey column="id" sqlStatement="JDBC" identity="true"/>
+             <columnOverride column="name"/>
+             <columnOverride column="sql_text"/>
+             <columnOverride column="data_source_id"/>
+             <columnOverride column="condition_text"/>
+             <columnOverride column="create_date"/>
+             <columnOverride column="update_date"/>
+             <columnOverride column="create_user_id"/>
+             <columnOverride column="update_user_id"/>
+         </table>
+
+         <table schema="dataeye" tableName="micro_component" enableCountByExample="true"
+                domainObjectName="MicroComponent">
+            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>
+             <columnOverride column="name"/>
+             <columnOverride column="micro_data_id"/>
+             <columnOverride column="create_date"/>
+             <columnOverride column="update_date"/>
+             <columnOverride column="create_user_id"/>
+             <columnOverride column="update_user_id"/>
+         </table>
+        <table schema="dataeye" tableName="micro_app" enableCountByExample="true"
+               domainObjectName="MicroApp">
+           <generatedKey column="id" sqlStatement="JDBC" identity="true"/>
+            <columnOverride column="name"/>
+            <columnOverride column="app_type"/>
+            <columnOverride column="app_url"/>
+            <columnOverride column="pid"/>
+            <columnOverride column="create_date"/>
+            <columnOverride column="update_date"/>
+            <columnOverride column="create_user_id"/>
+            <columnOverride column="update_user_id"/>
+        </table>
+        <table schema="dataeye" tableName="app_component" enableCountByExample="true"
+               domainObjectName="AppComponent">
+          <generatedKey column="id" sqlStatement="JDBC" identity="true"/>
+            <columnOverride column="app_id"/>
+            <columnOverride column="com_id"/>
+            <columnOverride column="create_date"/>
+            <columnOverride column="update_date"/>
+            <columnOverride column="create_user_id"/>
+            <columnOverride column="update_user_id"/>
+        </table>
+        <table schema="dataeye" tableName="eye_config" enableCountByExample="true"
+               domainObjectName="EyeConfig">
+           <generatedKey column="id" sqlStatement="JDBC"  identity="true"/>
+            <columnOverride column="name"/>
+            <columnOverride column="config"/>
+            <columnOverride column="desc_text"/>
+            <columnOverride column="enable"/>
+            <columnOverride column="create_date"/>
+            <columnOverride column="update_date"/>
+            <columnOverride column="create_user_id"/>
+            <columnOverride column="update_user_id"/>
+        </table>
+    </context>
+</generatorConfiguration>
